@@ -3,9 +3,9 @@ import Dashboard from '../components/common/Dashboard';
 
 function DashboardPage() {
   return (
-    <div>
+    <main id="main-content" className="dashboard-page">
       <Dashboard />
-    </div>
+    </main>
   );
 }
 

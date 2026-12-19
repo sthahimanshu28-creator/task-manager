@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useTaskStore } from '../../store/taskStore';
 
 function AddTask() {
@@ -12,33 +12,44 @@ function AddTask() {
   const [category, setCategory] = useState('');
   const [error, setError] = useState('');
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  // Get today's date in local time
+  const today = new Date();
+  const todayString = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0'),
+  ].join('-');
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    // Validate title
     if (title.trim().length < 3) {
       setError('Title must contain at least 3 characters.');
       return;
     }
 
+    // Validate description
     if (description.trim().length < 10) {
       setError('Description must contain at least 10 characters.');
       return;
     }
 
-    const today = new Date().toISOString().split('T')[0];
-
-    if (!dueDate || dueDate < today) {
-      setError('Please select a valid future date.');
+    // Validate due date
+    if (!dueDate || dueDate < todayString) {
+      setError('Please select today or a future due date.');
       return;
     }
 
-    if (!category.trim()) {
-      setError('Please enter a category.');
+    // Validate category
+    if (category.trim().length < 2) {
+      setError('Category must contain at least 2 characters.');
       return;
     }
 
     setError('');
 
+    // Create new task
     addTask({
       title: title.trim(),
       description: description.trim(),
@@ -48,6 +59,7 @@ function AddTask() {
       completed: false,
     });
 
+    // Reset form
     setTitle('');
     setDescription('');
     setDueDate('');
@@ -56,11 +68,15 @@ function AddTask() {
   };
 
   return (
-    <section>
+    <section className="add-task-section">
       <h2>Add New Task</h2>
 
       <form onSubmit={handleSubmit}>
-        {error && <p style={{ color: 'red' }}>{error}</p>}
+        {error && (
+          <p role="alert" className="error-message">
+            {error}
+          </p>
+        )}
 
         <label htmlFor="title">Task Title</label>
         <input
@@ -68,6 +84,8 @@ function AddTask() {
           type="text"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
+          placeholder="Enter task title"
+          minLength={3}
           required
         />
 
@@ -76,6 +94,8 @@ function AddTask() {
           id="description"
           value={description}
           onChange={(event) => setDescription(event.target.value)}
+          placeholder="Describe your task"
+          minLength={10}
           required
         />
 
@@ -84,6 +104,7 @@ function AddTask() {
           id="dueDate"
           type="date"
           value={dueDate}
+          min={todayString}
           onChange={(event) => setDueDate(event.target.value)}
           required
         />
@@ -107,10 +128,14 @@ function AddTask() {
           type="text"
           value={category}
           onChange={(event) => setCategory(event.target.value)}
+          placeholder="e.g. University, Personal, Work"
+          minLength={2}
           required
         />
 
-        <button type="submit">Add Task</button>
+        <button type="submit">
+          Add Task
+        </button>
       </form>
     </section>
   );

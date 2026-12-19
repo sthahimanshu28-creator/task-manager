@@ -35,5 +35,59 @@
     "priority": "High",
     "category": "University",
     "completed": false
+  },
+  {
+    "id": 5,
+    "title": "Practise TypeScript",
+    "description": "Learn TypeScript interfaces, types and functions.",
+    "dueDate": "2026-12-23",
+    "priority": "Medium",
+    "category": "Learning",
+    "completed": false
+  },
+  {
+    "id": 6,
+    "title": "Update CV",
+    "description": "Improve my CV with technical skills and experience.",
+    "dueDate": "2026-12-24",
+    "priority": "Medium",
+    "category": "Career",
+    "completed": false
+  },
+  {
+    "id": 7,
+    "title": "Practise SQL queries",
+    "description": "Practise SELECT, INSERT, UPDATE and JOIN queries.",
+    "dueDate": "2026-12-25",
+    "priority": "High",
+    "category": "Learning",
+    "completed": false
+  },
+  {
+    "id": 8,
+    "title": "Build a React component",
+    "description": "Create a reusable React component using TypeScript.",
+    "dueDate": "2026-12-26",
+    "priority": "Medium",
+    "category": "University",
+    "completed": false
+  },
+  {
+    "id": 9,
+    "title": "Push project to GitHub",
+    "description": "Commit and push the latest coursework changes.",
+    "dueDate": "2026-12-27",
+    "priority": "High",
+    "category": "University",
+    "completed": false
+  },
+  {
+    "id": 10,
+    "title": "Review project design",
+    "description": "Check responsive layouts and accessibility.",
+    "dueDate": "2026-12-28",
+    "priority": "Low",
+    "category": "Personal",
+    "completed": false
   }
 ]

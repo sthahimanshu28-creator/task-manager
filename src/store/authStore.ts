@@ -11,13 +11,11 @@ export const useAuthStore = create<AuthState>((set) => ({
   isAuthenticated: localStorage.getItem('authToken') !== null,
 
   login: (username, password) => {
-    if (username.trim() === '' || password.trim() === '') {
+    if (!username.trim() || !password.trim()) {
       return false;
     }
 
-    const token = 'demo-auth-token';
-
-    localStorage.setItem('authToken', token);
+    localStorage.setItem('authToken', 'demo-auth-token');
 
     set({ isAuthenticated: true });
 

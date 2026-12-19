@@ -1,5 +1,5 @@
 
-import { Link, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 
 function Navbar() {
@@ -8,24 +8,32 @@ function Navbar() {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate('/login', { replace: true });
   };
 
   return (
-    <nav>
+    <nav aria-label="Main navigation">
       <h2>Personal Task Manager</h2>
 
       <ul>
         <li>
-          <Link to="/">Dashboard</Link>
+          <NavLink to="/dashboard">
+            Dashboard
+          </NavLink>
         </li>
 
         <li>
-          <Link to="/tasks">My Tasks</Link>
+          <NavLink to="/tasks">
+            My Tasks
+          </NavLink>
         </li>
 
         <li>
-          <button type="button" onClick={handleLogout}>
+          <button
+            type="button"
+            onClick={handleLogout}
+            aria-label="Log out of your account"
+          >
             Logout
           </button>
         </li>
