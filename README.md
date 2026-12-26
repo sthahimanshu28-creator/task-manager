@@ -9,7 +9,7 @@ A responsive web-based Personal Task Manager developed using React, TypeScript, 
 - **Student:** Himanshu Narayan Shrestha
 - **Student ID:** w2122002
 - **Repository:** https://github.com/sthahimanshu28-creator/task-manager
-- **Deployed Application:** 
+- **Deployed Application:** https://task-manager-l7jd-git-main-neo-f12c.vercel.app/
 
 ## 2. Setup and Installation
 
