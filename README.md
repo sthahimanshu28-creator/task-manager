@@ -147,8 +147,7 @@ The application is intended to be deployed using GitHub Pages.
 
 **Live Application URL:**
 
-[Insert your actual GitHub Pages URL here]
-
+https://task-manager-l7jd-git-main-neo-f12c.vercel.app/
 **GitHub Repository:**
 
 https://github.com/sthahimanshu28-creator/task-manager
