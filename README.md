@@ -72,7 +72,21 @@ To create a production build:
 npm run build
 ```
 
-## 4. Implemented Features
+## 4. Screenshots of Pages
+
+### 1. Login Page
+
+![Login Page](loginpage.png)
+
+### 2. Dashboard Page
+
+![Dashboard Page](dashboard.png)
+
+### 3. Tasks Page
+
+![Tasks Page](tasks.png)
+
+## 5. Implemented Features
 
 The Personal Task Manager is designed to provide the following functionality:
 
@@ -91,8 +105,35 @@ The Personal Task Manager is designed to provide the following functionality:
 - **Responsive Interface:** Supports different screen sizes, including desktop and mobile devices.
 - **Reusable Components:** Uses shared components to maintain consistency and reduce code duplication.
 
+## 6. Git Commit History
 
-## 5. JSON Data Structure
+Git and GitHub were used throughout the development of the Personal Task Manager to track changes, manage the source code and maintain a development history.
+
+The project was developed and updated through separate commits to document the implementation of different features and improvements.
+
+### Commit History
+
+The complete commit history, including commit messages, dates and changes, can be viewed in the GitHub repository.
+
+**GitHub Commit History:**
+
+https://github.com/sthahimanshu28-creator/task-manager/commits/main/
+
+To view the commit history locally, use:
+
+```bash
+git log --oneline
+```
+
+To view the commit history with dates and author information, use:
+
+```bash
+git log --pretty=format:"%h | %an | %ad | %s" --date=short
+```
+
+Each commit represents a specific development change, helping to demonstrate the progress and evolution of the application.
+
+## 7. JSON Data Structure
 
 The application uses a JSON file to provide the initial task data. The file is located at:
 
@@ -141,18 +182,19 @@ The application retrieves the task data using the Fetch API through the task ser
 
 The JSON data is loaded when the application starts. Zustand is used to manage task state within the application. Task changes are managed through the application state and, where implemented, browser local storage.
 
-## 6. Deployed Application
+## 8. Deployed Application
 
-The application is intended to be deployed using GitHub Pages.
+The application is deployed using Vercel, allowing users to access it through a web browser without running the project locally.
 
 **Live Application URL:**
 
-https://task-manager-l7jd-git-main-neo-f12c.vercel.app/
+[Insert your actual GitHub Pages URL here]
+
 **GitHub Repository:**
 
 https://github.com/sthahimanshu28-creator/task-manager
 
-## 8. Project Reflection
+## 9. Project Reflection
 
 Developing the Personal Task Manager has been a valuable learning experience because it allowed me to apply the concepts covered in Advanced Client-Side Development to a practical application. The main objective was to develop a responsive application that allows users to manage their daily tasks while demonstrating my understanding of React, TypeScript and client-side development.
 
@@ -164,7 +206,7 @@ Another important aspect of this project was designing a responsive user interfa
 
 Overall, this coursework improved my confidence in developing front-end applications and strengthened my understanding of component-based architecture, state management and application structure. Although there are additional improvements that could be made, such as integrating a backend database and implementing more advanced authentication, the project has provided a strong foundation for my future development as a software engineer.
 
-## 9. AI Tools Declaration
+## 10. AI Tools Declaration
 
 During the development of this coursework, I used **ChatGPT by OpenAI** as an AI-assisted learning and development tool.
 
